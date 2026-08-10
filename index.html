@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Present Simple Tense: เรื่องอาหารและการช้อปปิ้ง | บทเรียนออนไลน์ Module 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F1E8;
+  --board:#1F3A2E;
+  --board-2:#28453470;
+  --marigold:#E8A33D;
+  --tomato:#C74B3D;
+  --leaf:#6B8E4E;
+  --ink:#24301F;
+  --paper:#FFFDF8;
+  --line:#D8D0BC;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Work Sans',sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:'Fraunces',serif;
+  color:var(--board);
+  margin:0 0 .5rem;
+  line-height:1.15;
+}
+.mono{font-family:'IBM Plex Mono',monospace;}
+a{color:var(--tomato);}
+.page{max-width:1240px;margin:0 auto;}
+img,svg{max-width:100%;}
+
+/* ---------- HERO ---------- */
+.hero{
+  background:
+    radial-gradient(circle at 15% 20%, rgba(232,163,61,.18), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(199,75,61,.18), transparent 45%),
+    var(--board);
+  color:var(--paper);
+  padding:3rem 1.25rem 2.5rem;
+  border-bottom:6px dashed var(--marigold);
+}
+.hero-inner{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between;}
+.hero-text{flex:1 1 420px;}
+.eyebrow{
+  display:inline-block;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.78rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  background:rgba(232,163,61,.16);
+  color:var(--marigold);
+  border:1px solid rgba(232,163,61,.5);
+  padding:.3rem .7rem;
+  border-radius:999px;
+  margin-bottom:1rem;
+}
+.hero h1{color:var(--paper);font-size:clamp(1.7rem,4vw,2.6rem);font-weight:600;}
+.hero p.lead{color:#E7E2D2;max-width:56ch;font-size:1.02rem;}
+.badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem;}
+.badge{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.82rem;
+  background:rgba(255,253,248,.08);
+  border:1px solid rgba(255,253,248,.25);
+  padding:.4rem .75rem;
+  border-radius:8px;
+  color:#EFE9D8;
+}
+.basket-card{
+  flex:0 0 260px;
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  box-shadow:0 14px 30px rgba(0,0,0,.25);
+}
+.basket-card h3{font-size:1rem;margin-bottom:.2rem;}
+.basket-svg{display:block;margin:.4rem auto .6rem;}
+#progress-label{font-size:.85rem;color:#5b5f4f;text-align:center;margin-bottom:.5rem;}
+.progress-track{background:var(--line);border-radius:999px;height:10px;overflow:hidden;}
+.progress-fill{background:linear-gradient(90deg,var(--leaf),var(--marigold));height:100%;width:0%;transition:width .4s ease;}
+
+/* ---------- LAYOUT ---------- */
+.layout{display:grid;grid-template-columns:1fr;gap:2rem;padding:2.2rem 1.25rem 4rem;}
+@media(min-width:1020px){
+  .layout{grid-template-columns:1fr 300px;align-items:start;}
+}
+main{min-width:0;}
+
+/* ---------- SECTION CARD ---------- */
+section.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:1.6rem 1.6rem 1.8rem;
+  margin-bottom:1.8rem;
+  scroll-margin-top:1rem;
+}
+.section-head{display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline;justify-content:space-between;margin-bottom:.8rem;border-bottom:2px solid var(--bg);padding-bottom:.7rem;}
+.section-head h2{font-size:1.35rem;}
+.time-tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.78rem;
+  color:var(--board);
+  background:#EAF1E4;
+  border:1px solid #C9DABE;
+  padding:.25rem .6rem;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.section-sub{color:#5c6154;font-size:.94rem;margin-bottom:1rem;}
+
+/* ---------- TOC ---------- */
+.toc-list{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;}
+.toc-list li a{
+  display:flex;justify-content:space-between;gap:1rem;
+  text-decoration:none;color:var(--ink);
+  padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;
+  background:#FBF9F3;
+  transition:border-color .15s, background .15s;
+}
+.toc-list li a:hover{border-color:var(--marigold);background:#FCF2DE;}
+.toc-list .toc-time{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--tomato);white-space:nowrap;}
+
+/* ---------- LESSON CONTENT ---------- */
+.rule-grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:1rem 0;}
+.rule-card{
+  background:#FBF9F3;border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;
+}
+.rule-card b{color:var(--board);}
+details{background:#FBF9F3;border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem;margin:.6rem 0;}
+details summary{cursor:pointer;font-weight:600;color:var(--board);}
+details[open] summary{margin-bottom:.5rem;}
+table.freq-table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.95rem;}
+table.freq-table th,table.freq-table td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;}
+table.freq-table th{background:#EAF1E4;}
+.example-box{
+  border-left:4px solid var(--tomato);
+  background:#FBF3EE;
+  padding:.7rem 1rem;
+  border-radius:0 10px 10px 0;
+  margin:.6rem 0;
+  font-size:.96rem;
+}
+
+/* vocab grid */
+.vocab-grid{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+.vocab-card summary{color:var(--tomato);}
+.vocab-card p{margin:.2rem 0 0;font-size:.92rem;color:#40453a;}
+
+/* ---------- QUIZ ELEMENTS ---------- */
+.q{
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:.8rem .9rem;
+  margin-bottom:.7rem;
+  background:#FBF9F3;
+  transition:background .2s, border-color .2s;
+}
+.q p.q-text{margin:0 0 .5rem;font-weight:500;}
+.options{display:grid;gap:.35rem;}
+.options label{
+  display:flex;gap:.5rem;align-items:center;
+  padding:.35rem .5rem;border-radius:7px;border:1px solid transparent;cursor:pointer;
+  font-size:.95rem;
+}
+.options label:hover{background:#F1EBDA;}
+.opt-correct{background:#E4F1DE !important;border-color:var(--leaf) !important;}
+.opt-wrong{background:#FBE4E0 !important;border-color:var(--tomato) !important;}
+input[type="text"], select{
+  width:100%;
+  font-family:'Work Sans',sans-serif;
+  font-size:.95rem;
+  padding:.5rem .6rem;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--paper);
+}
+input[type="text"]:focus, select:focus{outline:2px solid var(--marigold);outline-offset:1px;}
+.field-correct{border-color:var(--leaf) !important;background:#EFF7EA;}
+.field-wrong{border-color:var(--tomato) !important;background:#FCEEEB;}
+.q-correct{border-color:var(--leaf);}
+.q-wrong{border-color:var(--tomato);}
+.two-col-q{display:grid;gap:.5rem;grid-template-columns:1fr;}
+@media(min-width:640px){.two-col-q{grid-template-columns:1fr 1fr;}}
+.two-col-q label.field-label{font-size:.82rem;color:#6b7062;display:block;margin-bottom:.2rem;}
+
+.btn{
+  font-family:'Work Sans',sans-serif;
+  font-weight:600;
+  font-size:.92rem;
+  border:none;
+  border-radius:8px;
+  padding:.6rem 1.1rem;
+  cursor:pointer;
+  background:var(--tomato);
+  color:#fff;
+  transition:transform .1s, box-shadow .1s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(199,75,61,.28);}
+.btn.secondary{background:transparent;color:var(--board);border:1px solid var(--line);}
+.btn.secondary:hover{box-shadow:none;border-color:var(--board);}
+.quiz-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem;}
+.score-box{
+  margin-top:1rem;padding:.8rem 1rem;border-radius:10px;
+  background:var(--board);color:var(--paper);font-family:'IBM Plex Mono',monospace;
+  display:none;
+}
+.score-box.show{display:block;}
+
+.passage{
+  background:#FBF9F3;border:1px solid var(--line);border-radius:10px;
+  padding:1rem 1.1rem;margin-bottom:1rem;font-size:.98rem;
+}
+.passage p{margin:.6rem 0;}
+
+textarea{
+  width:100%;min-height:160px;font-family:'Work Sans',sans-serif;font-size:.95rem;
+  padding:.7rem;border:1px solid var(--line);border-radius:10px;resize:vertical;background:var(--paper);
+}
+.checklist{display:grid;gap:.4rem;margin:.8rem 0;}
+.checklist label{display:flex;gap:.5rem;align-items:flex-start;font-size:.93rem;}
+
+/* ---------- RECEIPT / ASIDE ---------- */
+.receipt-wrap{position:static;}
+@media(min-width:1020px){.receipt-wrap{position:sticky;top:1rem;}}
+.receipt{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:10px 10px 0 0;
+  padding:1.1rem 1.1rem .8rem;
+  box-shadow:0 10px 24px rgba(31,58,46,.1);
+  transform:rotate(-.4deg);
+}
+.receipt::after{
+  content:"";display:block;height:14px;margin-top:.6rem;
+  background:
+    linear-gradient(-45deg, var(--bg) 7px, transparent 0),
+    linear-gradient(45deg, var(--bg) 7px, transparent 0);
+  background-size:14px 14px;background-position:left bottom;background-repeat:repeat-x;
+}
+.receipt h3{font-family:'IBM Plex Mono',monospace;font-size:.95rem;text-align:center;letter-spacing:.05em;margin-bottom:.2rem;}
+.receipt .sub{text-align:center;font-size:.72rem;color:#8a8c7c;font-family:'IBM Plex Mono',monospace;margin-bottom:.7rem;}
+.receipt-list{border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:.5rem 0;margin-bottom:.6rem;}
+.receipt-row{
+  display:flex;justify-content:space-between;gap:.5rem;
+  font-family:'IBM Plex Mono',monospace;font-size:.78rem;padding:.22rem 0;color:var(--ink);
+}
+.receipt-row span:first-child{max-width:65%;}
+.receipt-pending{color:#a9ab99;}
+.receipt-total-row{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:.9rem;}
+.receipt-percent{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:1.3rem;color:var(--tomato);margin-top:.2rem;}
+.receipt-note{font-size:.7rem;color:#8a8c7c;text-align:center;margin-top:.4rem;font-family:'IBM Plex Mono',monospace;}
+
+/* footer */
+footer{background:var(--board);color:#D9D4C3;padding:2rem 1.25rem;text-align:center;font-size:.85rem;}
+footer a{color:var(--marigold);}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="eyebrow">Module 1 · Food &amp; Shopping</span>
+      <h1>Present Simple Tense<br>ผ่านเรื่องอาหารและการช้อปปิ้ง</h1>
+      <p class="lead">บทเรียนออนไลน์สำหรับศึกษาด้วยตนเอง นำคำศัพท์และสถานการณ์จาก Module 1 (อาหาร ซูเปอร์มาร์เก็ต ร้านค้า สกุลเงินอังกฤษ) มาฝึกใช้ Present Simple Tense ผ่านแบบฝึกหัดหลากหลายรูปแบบ</p>
+      <div class="badges">
+        <span class="badge">⏱ ใช้เวลาเรียนประมาณ 5.5–6 ชั่วโมง</span>
+        <span class="badge">🎯 เน้น Grammar + Vocabulary + Listening</span>
+        <span class="badge">🔊 ฟังด้วยเสียงสังเคราะห์ในเบราว์เซอร์</span>
+        <span class="badge">📝 มีแบบทดสอบก่อน–หลังเรียน</span>
+      </div>
+    </div>
+
+    <div class="basket-card">
+      <h3>ตะกร้าความรู้ของคุณ</h3>
+      <svg class="basket-svg" width="90" height="70" viewBox="0 0 90 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M14 26H76L69 62C68.5 65 66 67 63 67H27C24 67 21.5 65 21 62L14 26Z" stroke="#C74B3D" stroke-width="3" fill="#FCEFE3"/>
+        <path d="M30 26C30 15 36 8 45 8C54 8 60 15 60 26" stroke="#1F3A2E" stroke-width="3"/>
+        <line x1="34" y1="34" x2="37" y2="58" stroke="#E8A33D" stroke-width="3" stroke-linecap="round"/>
+        <line x1="45" y1="34" x2="45" y2="58" stroke="#E8A33D" stroke-width="3" stroke-linecap="round"/>
+        <line x1="56" y1="34" x2="53" y2="58" stroke="#E8A33D" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <p id="progress-label">เรียนไปแล้ว 0/11 ส่วน</p>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+<div class="layout">
+
+<main>
+
+  <!-- TOC -->
+  <section class="card" id="toc">
+    <div class="section-head"><h2>รายการสิ่งที่ต้องเรียน (Shopping List ของบทเรียน)</h2></div>
+    <ul class="toc-list">
+      <li><a href="#pretest">1. แบบทดสอบก่อนเรียน (Pre-test)<span class="toc-time">15 นาที</span></a></li>
+      <li><a href="#lesson">2. Present Simple Tense: หลักการและโครงสร้าง<span class="toc-time">30 นาที</span></a></li>
+      <li><a href="#vocab">3. คลังคำศัพท์ Module 1 (ทบทวน)<span class="toc-time">15 นาที</span></a></li>
+      <li><a href="#exA">4. แบบฝึกหัด A: เลือกคำตอบที่ถูกต้อง<span class="toc-time">25 นาที</span></a></li>
+      <li><a href="#exB">5. แบบฝึกหัด B: เติมคำกริยาให้ถูกรูป<span class="toc-time">25 นาที</span></a></li>
+      <li><a href="#exC">6. แบบฝึกหัด C: จับคู่<span class="toc-time">20 นาที</span></a></li>
+      <li><a href="#exD">7. แบบฝึกหัด D: เปลี่ยนประโยคปฏิเสธ/คำถาม<span class="toc-time">25 นาที</span></a></li>
+      <li><a href="#exE">8. แบบฝึกหัด E: หาและแก้คำผิดในย่อหน้า<span class="toc-time">25 นาที</span></a></li>
+      <li><a href="#exF">9. แบบฝึกหัด F: อ่านจับใจความ<span class="toc-time">30 นาที</span></a></li>
+      <li><a href="#listening">10. แบบฝึกหัดการฟัง (Listening)<span class="toc-time">45 นาที</span></a></li>
+      <li><a href="#exG">11. แบบฝึกหัด G: เขียนย่อหน้าของตนเอง<span class="toc-time">40 นาที</span></a></li>
+      <li><a href="#posttest">12. แบบทดสอบหลังเรียน (Post-test)<span class="toc-time">15 นาที</span></a></li>
+      <li><a href="#summary">13. สรุปผลการเรียนรู้<span class="toc-time">15 นาที</span></a></li>
+    </ul>
+  </section>
+
+  <!-- PRETEST -->
+  <section class="card" id="pretest">
+    <div class="section-head"><h2>แบบทดสอบก่อนเรียน</h2><span class="time-tag">⏱ 15 นาที</span></div>
+    <p class="section-sub">ทำแบบทดสอบนี้ก่อนเริ่มบทเรียน เพื่อดูพื้นฐานของคุณเกี่ยวกับ Present Simple Tense และคำศัพท์ Module 1 — ไม่ต้องกังวลหากตอบผิด นี่คือจุดเริ่มต้นเท่านั้น</p>
+
+    <div class="q" data-type="mcq" data-answer="b">
+      <p class="q-text">1. Every morning, my mother _____ to the supermarket to buy fresh vegetables.</p>
+      <div class="options">
+        <label><input type="radio" name="pretest-1" value="a"> go</label>
+        <label><input type="radio" name="pretest-1" value="b"> goes</label>
+        <label><input type="radio" name="pretest-1" value="c"> going</label>
+        <label><input type="radio" name="pretest-1" value="d"> is going</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="b">
+      <p class="q-text">2. My brother never _____ spicy food because he doesn't like it.</p>
+      <div class="options">
+        <label><input type="radio" name="pretest-2" value="a"> eat</label>
+        <label><input type="radio" name="pretest-2" value="b"> eats</label>
+        <label><input type="radio" name="pretest-2" value="c"> eating</label>
+        <label><input type="radio" name="pretest-2" value="d"> ate</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="b">
+      <p class="q-text">3. _____ your sister usually buy bread from the baker's?</p>
+      <div class="options">
+        <label><input type="radio" name="pretest-3" value="a"> Do</label>
+        <label><input type="radio" name="pretest-3" value="b"> Does</label>
+        <label><input type="radio" name="pretest-3" value="c"> Is</label>
+        <label><input type="radio" name="pretest-3" value="d"> Are</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="a">
+      <p class="q-text">4. I _____ a cup of hot chocolate every winter evening.</p>
+      <div class="options">
+        <label><input type="radio" name="pretest-4" value="a"> drink</label>
+        <label><input type="radio" name="pretest-4" value="b"> drinks</label>
+        <label><input type="radio" name="pretest-4" value="c"> drinking</label>
+        <label><input type="radio" name="pretest-4" value="d"> drank</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="c">
+      <p class="q-text">5. This soup tastes very _____ because the cook added too much salt.</p>
+      <div class="options">
+        <label><input type="radio" name="pretest-5" value="a"> sweet</label>
+        <label><input type="radio" name="pretest-5" value="b"> sour</label>
+        <label><input type="radio" name="pretest-5" value="c"> salty</label>
+        <label><input type="radio" name="pretest-5" value="d"> bitter</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="c">
+      <p class="q-text">6. You can buy fresh fish at the _____.</p>
+      <div class="options">
+        <label><input type="radio" name="pretest-6" value="a"> baker's</label>
+        <label><input type="radio" name="pretest-6" value="b"> butcher's</label>
+        <label><input type="radio" name="pretest-6" value="c"> fishmonger's</label>
+        <label><input type="radio" name="pretest-6" value="d"> florist's</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="a">
+      <p class="q-text">7. A _____ of milk costs about ninety pence in the UK.</p>
+      <div class="options">
+        <label><input type="radio" name="pretest-7" value="a"> carton</label>
+        <label><input type="radio" name="pretest-7" value="b"> tin</label>
+        <label><input type="radio" name="pretest-7" value="c"> packet</label>
+        <label><input type="radio" name="pretest-7" value="d"> slice</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="b">
+      <p class="q-text">8. My grandmother _____ go shopping on Mondays; she prefers Fridays.</p>
+      <div class="options">
+        <label><input type="radio" name="pretest-8" value="a"> don't</label>
+        <label><input type="radio" name="pretest-8" value="b"> doesn't</label>
+        <label><input type="radio" name="pretest-8" value="c"> isn't</label>
+        <label><input type="radio" name="pretest-8" value="d"> not</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="a">
+      <p class="q-text">9. We usually _____ our vegetables before we cook them.</p>
+      <div class="options">
+        <label><input type="radio" name="pretest-9" value="a"> peel</label>
+        <label><input type="radio" name="pretest-9" value="b"> peels</label>
+        <label><input type="radio" name="pretest-9" value="c"> peeling</label>
+        <label><input type="radio" name="pretest-9" value="d"> peeled</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="b">
+      <p class="q-text">10. How much _____ this jacket cost?</p>
+      <div class="options">
+        <label><input type="radio" name="pretest-10" value="a"> do</label>
+        <label><input type="radio" name="pretest-10" value="b"> does</label>
+        <label><input type="radio" name="pretest-10" value="c"> is</label>
+        <label><input type="radio" name="pretest-10" value="d"> are</label>
+      </div>
+    </div>
+
+    <div class="quiz-actions">
+      <button class="btn" onclick="gradeSection('pretest')">ตรวจคำตอบ</button>
+      <button class="btn secondary" onclick="resetSection('pretest')">ทำใหม่</button>
+    </div>
+    <div class="score-box" id="pretest-score"></div>
+  </section>
+
+  <!-- LESSON -->
+  <section class="card" id="lesson">
+    <div class="section-head"><h2>Present Simple Tense: หลักการและโครงสร้าง</h2><span class="time-tag">⏱ 30 นาที</span></div>
+    <p class="section-sub">Present Simple Tense ใช้พูดถึง <b>ความจริงทั่วไป กิจวัตรประจำวัน และนิสัย</b> เช่น การกินอาหาร การซื้อของ หรือร้านค้าที่เปิด-ปิดกี่โมง</p>
+
+    <h3>1) โครงสร้างประโยคบอกเล่า (Affirmative)</h3>
+    <div class="example-box">Subject + Verb (เติม <b>s/es</b> เมื่อประธานเป็นเอกพจน์บุรุษที่ 3 คือ he/she/it)</div>
+    <div class="rule-grid">
+      <div class="rule-card"><b>ส่วนใหญ่ + s</b><br>eat → eats, drink → drinks, buy → buys</div>
+      <div class="rule-card"><b>ลงท้าย -s,-ss,-sh,-ch,-x,-o + es</b><br>go → goes, watch → watches, do → does</div>
+      <div class="rule-card"><b>พยัญชนะ + y → i + es</b><br>carry → carries, study → studies</div>
+      <div class="rule-card"><b>คำผิดปกติ</b><br>have → has</div>
+    </div>
+    <div class="example-box">My mother <b>buys</b> vegetables at the greengrocer's every Wednesday.</div>
+
+    <h3>2) โครงสร้างประโยคปฏิเสธ (Negative)</h3>
+    <div class="example-box">I/You/We/They + <b>don't</b> + V1 &nbsp;&nbsp;|&nbsp;&nbsp; He/She/It + <b>doesn't</b> + V1</div>
+    <div class="example-box">My father <b>doesn't drink</b> cola because it's too sweet.</div>
+
+    <h3>3) โครงสร้างประโยคคำถาม (Question)</h3>
+    <div class="example-box"><b>Do/Does</b> + Subject + V1 ...?</div>
+    <div class="example-box"><b>Does</b> he <b>like</b> spicy food? — Yes, he does. / No, he doesn't.</div>
+
+    <h3>4) คำวิเศษณ์บอกความถี่ (Adverbs of Frequency)</h3>
+    <table class="freq-table">
+      <tr><th>คำ</th><th>ความถี่โดยประมาณ</th><th>ตัวอย่าง</th></tr>
+      <tr><td>always</td><td>100%</td><td>I always eat breakfast.</td></tr>
+      <tr><td>usually</td><td>~90%</td><td>She usually buys bread on Fridays.</td></tr>
+      <tr><td>often</td><td>~70%</td><td>He often drinks black coffee.</td></tr>
+      <tr><td>sometimes</td><td>~50%</td><td>We sometimes go to the toy shop.</td></tr>
+      <tr><td>rarely / seldom</td><td>~20%</td><td>My sister rarely eats vegetables.</td></tr>
+      <tr><td>never</td><td>0%</td><td>They never eat insects.</td></tr>
+    </table>
+    <p class="section-sub">ตำแหน่ง: วางไว้ <b>หน้ากริยาหลัก</b> แต่ <b>หลัง verb to be</b> — เช่น "She <b>always</b> eats breakfast." แต่ "She is <b>always</b> hungry."<br>คำอื่นที่พบบ่อย: every day / every week / on Mondays / once a week / twice a month</p>
+
+    <details>
+      <summary>ทบทวนเพิ่มเติม: ทำไมต้องเติม s/es?</summary>
+      <p>ภาษาอังกฤษกำหนดให้กริยาที่ตามหลังประธานเอกพจน์บุรุษที่ 3 (he/she/it หรือคำนามเอกพจน์ เช่น "the baker", "this soup") ต้องเติม s หรือ es เพื่อให้สอดคล้อง (agreement) กับประธาน หากลืมเติม จะถือว่าไวยากรณ์ผิด แม้ความหมายจะยังเข้าใจได้</p>
+    </details>
+  </section>
+
+  <!-- VOCAB -->
+  <section class="card" id="vocab">
+    <div class="section-head"><h2>คลังคำศัพท์ Module 1 (ทบทวนก่อนทำแบบฝึกหัด)</h2><span class="time-tag">⏱ 15 นาที</span></div>
+    <p class="section-sub">คลิกเปิดแต่ละหมวดเพื่อทบทวนคำศัพท์ที่จะใช้ในแบบฝึกหัดถัดไป</p>
+    <div class="vocab-grid">
+      <details class="vocab-card"><summary>Food &amp; Drinks</summary><p>pizza, ice cream, popcorn, milkshake, burger, sandwiches, crackers, hot dog, biscuits, sweets, salad, lemonade, chips, cheese, birthday cake, cola, chocolate</p></details>
+      <details class="vocab-card"><summary>Containers</summary><p>bottle, glass, carton, cup, bowl, packet, slice, pot, loaf, tin, piece</p></details>
+      <details class="vocab-card"><summary>Supermarket Sections</summary><p>dairy, meat &amp; fish, drinks, bakery, paper products, fruit &amp; veg, crisps &amp; snacks, home baking, frozen food, tinned goods, household products</p></details>
+      <details class="vocab-card"><summary>UK Currency</summary><p>pence, penny, pound, quid, fiver, tenner</p></details>
+      <details class="vocab-card"><summary>Shops</summary><p>department store, butcher's, newsagent's, music shop, chemist's, baker's, florist's, shoe shop, toy shop, greengrocer's, fishmonger's, jeweller's</p></details>
+      <details class="vocab-card"><summary>Tastes &amp; Texture</summary><p>bitter, sour, salty, spicy, sweet, delicious, crunchy, creamy</p></details>
+      <details class="vocab-card"><summary>Food Preparation Verbs</summary><p>break, beat, chop, stir, drain, add, grease, pour, peel, slice, mix, grate</p></details>
+    </div>
+  </section>
+
+  <!-- EXERCISE A -->
+  <section class="card" id="exA">
+    <div class="section-head"><h2>แบบฝึกหัด A: เลือกคำตอบที่ถูกต้อง (Multiple Choice)</h2><span class="time-tag">⏱ 25 นาที</span></div>
+    <p class="section-sub">เลือกรูปกริยาหรือคำที่ถูกต้องในแต่ละประโยค</p>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">1. My father usually _____ (buy) chips from the fish and chip shop on Fridays.</p>
+      <div class="options"><label><input type="radio" name="a1" value="a"> buy</label><label><input type="radio" name="a1" value="b"> buys</label><label><input type="radio" name="a1" value="c"> buying</label><label><input type="radio" name="a1" value="d"> bought</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="a"><p class="q-text">2. Our neighbours never _____ (drink) cola; they prefer lemonade.</p>
+      <div class="options"><label><input type="radio" name="a2" value="a"> drink</label><label><input type="radio" name="a2" value="b"> drinks</label><label><input type="radio" name="a2" value="c"> drinking</label><label><input type="radio" name="a2" value="d"> drank</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">3. The baker _____ (bake) fresh bread every morning before six o'clock.</p>
+      <div class="options"><label><input type="radio" name="a3" value="a"> bake</label><label><input type="radio" name="a3" value="b"> bakes</label><label><input type="radio" name="a3" value="c"> baking</label><label><input type="radio" name="a3" value="d"> baked</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="a"><p class="q-text">4. I _____ bitter food, so I never order black coffee.</p>
+      <div class="options"><label><input type="radio" name="a4" value="a"> don't like</label><label><input type="radio" name="a4" value="b"> doesn't like</label><label><input type="radio" name="a4" value="c"> not like</label><label><input type="radio" name="a4" value="d"> isn't like</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">5. _____ your grandmother _____ (make) her own birthday cake every year?</p>
+      <div class="options"><label><input type="radio" name="a5" value="a"> Do ... make</label><label><input type="radio" name="a5" value="b"> Does ... make</label><label><input type="radio" name="a5" value="c"> Is ... make</label><label><input type="radio" name="a5" value="d"> Are ... make</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="a"><p class="q-text">6. My sisters _____ (go) to the greengrocer's twice a week for fresh vegetables.</p>
+      <div class="options"><label><input type="radio" name="a6" value="a"> go</label><label><input type="radio" name="a6" value="b"> goes</label><label><input type="radio" name="a6" value="c"> going</label><label><input type="radio" name="a6" value="d"> gone</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">7. He _____ crackers because they are too dry for him.</p>
+      <div class="options"><label><input type="radio" name="a7" value="a"> don't eat</label><label><input type="radio" name="a7" value="b"> doesn't eat</label><label><input type="radio" name="a7" value="c"> not eats</label><label><input type="radio" name="a7" value="d"> isn't eat</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="a"><p class="q-text">8. Every Saturday, we _____ (buy) a loaf of bread and a pot of honey.</p>
+      <div class="options"><label><input type="radio" name="a8" value="a"> buy</label><label><input type="radio" name="a8" value="b"> buys</label><label><input type="radio" name="a8" value="c"> buying</label><label><input type="radio" name="a8" value="d"> bought</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="c"><p class="q-text">9. My uncle _____ (chop) the vegetables before my aunt _____ (stir) the soup.</p>
+      <div class="options"><label><input type="radio" name="a9" value="a"> chop ... stirs</label><label><input type="radio" name="a9" value="b"> chops ... stir</label><label><input type="radio" name="a9" value="c"> chops ... stirs</label><label><input type="radio" name="a9" value="d"> chopping ... stirring</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">10. _____ this cheese _____ (taste) sour to you?</p>
+      <div class="options"><label><input type="radio" name="a10" value="a"> Do ... taste</label><label><input type="radio" name="a10" value="b"> Does ... taste</label><label><input type="radio" name="a10" value="c"> Is ... tastes</label><label><input type="radio" name="a10" value="d"> Are ... taste</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">11. My mother _____ tinned goods; she always uses fresh ingredients.</p>
+      <div class="options"><label><input type="radio" name="a11" value="a"> don't buy</label><label><input type="radio" name="a11" value="b"> doesn't buy</label><label><input type="radio" name="a11" value="c"> not buys</label><label><input type="radio" name="a11" value="d"> isn't buy</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="a"><p class="q-text">12. The children _____ (watch) cartoons while they eat popcorn.</p>
+      <div class="options"><label><input type="radio" name="a12" value="a"> watch</label><label><input type="radio" name="a12" value="b"> watches</label><label><input type="radio" name="a12" value="c"> watching</label><label><input type="radio" name="a12" value="d"> watched</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">13. My best friend _____ (study) English at the language school on Tuesdays.</p>
+      <div class="options"><label><input type="radio" name="a13" value="a"> study</label><label><input type="radio" name="a13" value="b"> studies</label><label><input type="radio" name="a13" value="c"> studying</label><label><input type="radio" name="a13" value="d"> studied</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="a"><p class="q-text">14. We _____ pay in cash at the newsagent's.</p>
+      <div class="options"><label><input type="radio" name="a14" value="a"> always pay</label><label><input type="radio" name="a14" value="b"> pay always</label><label><input type="radio" name="a14" value="c"> always pays</label><label><input type="radio" name="a14" value="d"> pays always</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">15. How much _____ a fiver _____ (equal) in pence?</p>
+      <div class="options"><label><input type="radio" name="a15" value="a"> do ... equal</label><label><input type="radio" name="a15" value="b"> does ... equal</label><label><input type="radio" name="a15" value="c"> is ... equals</label><label><input type="radio" name="a15" value="d"> are ... equal</label></div></div>
+
+    <div class="quiz-actions">
+      <button class="btn" onclick="gradeSection('exA')">ตรวจคำตอบ</button>
+      <button class="btn secondary" onclick="resetSection('exA')">ทำใหม่</button>
+    </div>
+    <div class="score-box" id="exA-score"></div>
+  </section>
+
+  <!-- EXERCISE B -->
+  <section class="card" id="exB">
+    <div class="section-head"><h2>แบบฝึกหัด B: เติมคำกริยาให้ถูกรูป (Fill in the Blank)</h2><span class="time-tag">⏱ 25 นาที</span></div>
+    <p class="section-sub">พิมพ์คำกริยาในวงเล็บให้อยู่ในรูป Present Simple ที่ถูกต้อง (พิมพ์ตัวพิมพ์เล็กหรือใหญ่ก็ได้)</p>
+
+    <div class="q" data-type="fill" data-answer="drives"><p class="q-text">1. My father _____ (drive) to the supermarket every Sunday.</p><input type="text" placeholder="พิมพ์คำตอบ"></div>
+    <div class="q" data-type="fill" data-answer="don't eat|do not eat"><p class="q-text">2. My parents _____ (not / eat) fast food during the week.</p><input type="text" placeholder="พิมพ์คำตอบ"></div>
+    <div class="q" data-type="fill" data-answer="buy"><p class="q-text">3. Does your mother _____ (buy) fresh fruit at the greengrocer's every Friday?</p><input type="text" placeholder="พิมพ์คำตอบ"></div>
+    <div class="q" data-type="fill" data-answer="tastes"><p class="q-text">4. This lemonade _____ (taste) too sour for me.</p><input type="text" placeholder="พิมพ์คำตอบ"></div>
+    <div class="q" data-type="fill" data-answer="never drink"><p class="q-text">5. We _____ (never / drink) cola before bedtime.</p><input type="text" placeholder="พิมพ์คำตอบ"></div>
+    <div class="q" data-type="fill" data-answer="doesn't like|does not like"><p class="q-text">6. My grandfather _____ (not / like) crunchy biscuits; he prefers soft ones.</p><input type="text" placeholder="พิมพ์คำตอบ"></div>
+    <div class="q" data-type="fill" data-answer="weighs"><p class="q-text">7. The shop assistant _____ (weigh) the fruit before she puts it in a bag.</p><input type="text" placeholder="พิมพ์คำตอบ"></div>
+    <div class="q" data-type="fill" data-answer="cost"><p class="q-text">8. How much does a loaf of bread _____ (cost) at the baker's these days?</p><input type="text" placeholder="พิมพ์คำตอบ"></div>
+    <div class="q" data-type="fill" data-answer="go"><p class="q-text">9. My cousins _____ (go) to the toy shop whenever they have pocket money.</p><input type="text" placeholder="พิมพ์คำตอบ"></div>
+    <div class="q" data-type="fill" data-answer="doesn't rain|does not rain"><p class="q-text">10. It _____ (not / rain) very often in the summer, so we walk to the market.</p><input type="text" placeholder="พิมพ์คำตอบ"></div>
+
+    <div class="quiz-actions">
+      <button class="btn" onclick="gradeSection('exB')">ตรวจคำตอบ</button>
+      <button class="btn secondary" onclick="resetSection('exB')">ทำใหม่</button>
+    </div>
+    <div class="score-box" id="exB-score"></div>
+  </section>
+
+  <!-- EXERCISE C -->
+  <section class="card" id="exC">
+    <div class="section-head"><h2>แบบฝึกหัด C: จับคู่ (Matching)</h2><span class="time-tag">⏱ 20 นาที</span></div>
+
+    <h3>C1 — จับคู่ร้านค้ากับสินค้าที่ขาย</h3>
+    <p class="section-sub">เลือกคำตอบที่ถูกต้องจากตัวเลือกในแต่ละแถว</p>
+    <div class="q" data-type="match" data-answer="bread"><p class="q-text">1. The baker's sells _____.</p>
+      <select><option value="">— เลือก —</option><option value="bread">bread and cakes</option><option value="meat">meat</option><option value="fish">fish</option><option value="veg">fruit and vegetables</option><option value="medicine">medicine</option><option value="flowers">flowers</option><option value="news">newspapers and magazines</option><option value="jewellery">rings and necklaces</option></select></div>
+
+    <div class="q" data-type="match" data-answer="meat"><p class="q-text">2. The butcher's sells _____.</p>
+      <select><option value="">— เลือก —</option><option value="bread">bread and cakes</option><option value="meat">meat</option><option value="fish">fish</option><option value="veg">fruit and vegetables</option><option value="medicine">medicine</option><option value="flowers">flowers</option><option value="news">newspapers and magazines</option><option value="jewellery">rings and necklaces</option></select></div>
+
+    <div class="q" data-type="match" data-answer="fish"><p class="q-text">3. The fishmonger's sells _____.</p>
+      <select><option value="">— เลือก —</option><option value="bread">bread and cakes</option><option value="meat">meat</option><option value="fish">fish</option><option value="veg">fruit and vegetables</option><option value="medicine">medicine</option><option value="flowers">flowers</option><option value="news">newspapers and magazines</option><option value="jewellery">rings and necklaces</option></select></div>
+
+    <div class="q" data-type="match" data-answer="veg"><p class="q-text">4. The greengrocer's sells _____.</p>
+      <select><option value="">— เลือก —</option><option value="bread">bread and cakes</option><option value="meat">meat</option><option value="fish">fish</option><option value="veg">fruit and vegetables</option><option value="medicine">medicine</option><option value="flowers">flowers</option><option value="news">newspapers and magazines</option><option value="jewellery">rings and necklaces</option></select></div>
+
+    <div class="q" data-type="match" data-answer="medicine"><p class="q-text">5. The chemist's sells _____.</p>
+      <select><option value="">— เลือก —</option><option value="bread">bread and cakes</option><option value="meat">meat</option><option value="fish">fish</option><option value="veg">fruit and vegetables</option><option value="medicine">medicine</option><option value="flowers">flowers</option><option value="news">newspapers and magazines</option><option value="jewellery">rings and necklaces</option></select></div>
+
+    <div class="q" data-type="match" data-answer="flowers"><p class="q-text">6. The florist's sells _____.</p>
+      <select><option value="">— เลือก —</option><option value="bread">bread and cakes</option><option value="meat">meat</option><option value="fish">fish</option><option value="veg">fruit and vegetables</option><option value="medicine">medicine</option><option value="flowers">flowers</option><option value="news">newspapers and magazines</option><option value="jewellery">rings and necklaces</option></select></div>
+
+    <div class="q" data-type="match" data-answer="news"><p class="q-text">7. The newsagent's sells _____.</p>
+      <select><option value="">— เลือก —</option><option value="bread">bread and cakes</option><option value="meat">meat</option><option value="fish">fish</option><option value="veg">fruit and vegetables</option><option value="medicine">medicine</option><option value="flowers">flowers</option><option value="news">newspapers and magazines</option><option value="jewellery">rings and necklaces</option></select></div>
+
+    <div class="q" data-type="match" data-answer="jewellery"><p class="q-text">8. The jeweller's sells _____.</p>
+      <select><option value="">— เลือก —</option><option value="bread">bread and cakes</option><option value="meat">meat</option><option value="fish">fish</option><option value="veg">fruit and vegetables</option><option value="medicine">medicine</option><option value="flowers">flowers</option><option value="news">newspapers and magazines</option><option value="jewellery">rings and necklaces</option></select></div>
+
+    <h3>C2 — เลือกคำวิเศษณ์บอกความถี่ให้ตรงกับความหมาย</h3>
+    <div class="q" data-type="match" data-answer="always"><p class="q-text">9. I _____ eat breakfast — I have it every single day (100%).</p>
+      <select><option value="">— เลือก —</option><option value="always">always</option><option value="usually">usually</option><option value="often">often</option><option value="sometimes">sometimes</option><option value="rarely">rarely</option><option value="never">never</option></select></div>
+
+    <div class="q" data-type="match" data-answer="usually"><p class="q-text">10. My father _____ cooks dinner — about nine times out of ten (90%).</p>
+      <select><option value="">— เลือก —</option><option value="always">always</option><option value="usually">usually</option><option value="often">often</option><option value="sometimes">sometimes</option><option value="rarely">rarely</option><option value="never">never</option></select></div>
+
+    <div class="q" data-type="match" data-answer="often"><p class="q-text">11. He _____ drinks black coffee — almost every day, but not always (70%).</p>
+      <select><option value="">— เลือก —</option><option value="always">always</option><option value="usually">usually</option><option value="often">often</option><option value="sometimes">sometimes</option><option value="rarely">rarely</option><option value="never">never</option></select></div>
+
+    <div class="q" data-type="match" data-answer="sometimes"><p class="q-text">12. We _____ go to the cinema — maybe twice a month (50%).</p>
+      <select><option value="">— เลือก —</option><option value="always">always</option><option value="usually">usually</option><option value="often">often</option><option value="sometimes">sometimes</option><option value="rarely">rarely</option><option value="never">never</option></select></div>
+
+    <div class="q" data-type="match" data-answer="rarely"><p class="q-text">13. My sister _____ eats vegetables — she really dislikes them (20%).</p>
+      <select><option value="">— เลือก —</option><option value="always">always</option><option value="usually">usually</option><option value="often">often</option><option value="sometimes">sometimes</option><option value="rarely">rarely</option><option value="never">never</option></select></div>
+
+    <div class="q" data-type="match" data-answer="never"><p class="q-text">14. They _____ eat insects — not even once (0%)!</p>
+      <select><option value="">— เลือก —</option><option value="always">always</option><option value="usually">usually</option><option value="often">often</option><option value="sometimes">sometimes</option><option value="rarely">rarely</option><option value="never">never</option></select></div>
+
+    <div class="quiz-actions">
+      <button class="btn" onclick="gradeSection('exC')">ตรวจคำตอบ</button>
+      <button class="btn secondary" onclick="resetSection('exC')">ทำใหม่</button>
+    </div>
+    <div class="score-box" id="exC-score"></div>
+  </section>
+
+  <!-- EXERCISE D -->
+  <section class="card" id="exD">
+    <div class="section-head"><h2>แบบฝึกหัด D: เปลี่ยนเป็นประโยคปฏิเสธและคำถาม</h2><span class="time-tag">⏱ 25 นาที</span></div>
+    <p class="section-sub">อ่านประโยคบอกเล่า แล้วเขียนเป็นประโยคปฏิเสธและประโยคคำถาม (ไม่ต้องกังวลเรื่องตัวพิมพ์ใหญ่-เล็กหรือเครื่องหมาย ?)</p>
+
+    <div class="q" data-type="fill" data-answer="my mother doesn't buy vegetables at the greengrocer's every week|my mother does not buy vegetables at the greengrocer's every week">
+      <p class="q-text">1. My mother buys vegetables at the greengrocer's every week.</p>
+      <div class="two-col-q">
+        <div><label class="field-label">Negative</label><input type="text" placeholder="เขียนประโยคปฏิเสธ"></div>
+      </div>
+    </div>
+    <div class="q" data-type="fill" data-answer="does my mother buy vegetables at the greengrocer's every week">
+      <div class="two-col-q"><div><label class="field-label">Question (ข้อ 1)</label><input type="text" placeholder="เขียนประโยคคำถาม"></div></div>
+    </div>
+
+    <div class="q" data-type="fill" data-answer="the baker doesn't bake fresh bread every morning|the baker does not bake fresh bread every morning">
+      <p class="q-text">2. The baker bakes fresh bread every morning.</p>
+      <div class="two-col-q"><div><label class="field-label">Negative</label><input type="text" placeholder="เขียนประโยคปฏิเสธ"></div></div>
+    </div>
+    <div class="q" data-type="fill" data-answer="does the baker bake fresh bread every morning">
+      <div class="two-col-q"><div><label class="field-label">Question (ข้อ 2)</label><input type="text" placeholder="เขียนประโยคคำถาม"></div></div>
+    </div>
+
+    <div class="q" data-type="fill" data-answer="we don't eat popcorn when we watch a film|we do not eat popcorn when we watch a film">
+      <p class="q-text">3. We eat popcorn when we watch a film.</p>
+      <div class="two-col-q"><div><label class="field-label">Negative</label><input type="text" placeholder="เขียนประโยคปฏิเสธ"></div></div>
+    </div>
+    <div class="q" data-type="fill" data-answer="do we eat popcorn when we watch a film">
+      <div class="two-col-q"><div><label class="field-label">Question (ข้อ 3)</label><input type="text" placeholder="เขียนประโยคคำถาม"></div></div>
+    </div>
+
+    <div class="q" data-type="fill" data-answer="my sisters don't like spicy food|my sisters do not like spicy food">
+      <p class="q-text">4. My sisters like spicy food.</p>
+      <div class="two-col-q"><div><label class="field-label">Negative</label><input type="text" placeholder="เขียนประโยคปฏิเสธ"></div></div>
+    </div>
+    <div class="q" data-type="fill" data-answer="do my sisters like spicy food">
+      <div class="two-col-q"><div><label class="field-label">Question (ข้อ 4)</label><input type="text" placeholder="เขียนประโยคคำถาม"></div></div>
+    </div>
+
+    <div class="q" data-type="fill" data-answer="he doesn't drink a cup of tea every afternoon|he does not drink a cup of tea every afternoon">
+      <p class="q-text">5. He drinks a cup of tea every afternoon.</p>
+      <div class="two-col-q"><div><label class="field-label">Negative</label><input type="text" placeholder="เขียนประโยคปฏิเสธ"></div></div>
+    </div>
+    <div class="q" data-type="fill" data-answer="does he drink a cup of tea every afternoon">
+      <div class="two-col-q"><div><label class="field-label">Question (ข้อ 5)</label><input type="text" placeholder="เขียนประโยคคำถาม"></div></div>
+    </div>
+
+    <div class="q" data-type="fill" data-answer="they don't buy their clothes at the department store|they do not buy their clothes at the department store">
+      <p class="q-text">6. They buy their clothes at the department store.</p>
+      <div class="two-col-q"><div><label class="field-label">Negative</label><input type="text" placeholder="เขียนประโยคปฏิเสธ"></div></div>
+    </div>
+    <div class="q" data-type="fill" data-answer="do they buy their clothes at the department store">
+      <div class="two-col-q"><div><label class="field-label">Question (ข้อ 6)</label><input type="text" placeholder="เขียนประโยคคำถาม"></div></div>
+    </div>
+
+    <div class="q" data-type="fill" data-answer="this cake doesn't taste very sweet|this cake does not taste very sweet">
+      <p class="q-text">7. This cake tastes very sweet.</p>
+      <div class="two-col-q"><div><label class="field-label">Negative</label><input type="text" placeholder="เขียนประโยคปฏิเสธ"></div></div>
+    </div>
+    <div class="q" data-type="fill" data-answer="does this cake taste very sweet">
+      <div class="two-col-q"><div><label class="field-label">Question (ข้อ 7)</label><input type="text" placeholder="เขียนประโยคคำถาม"></div></div>
+    </div>
+
+    <div class="q" data-type="fill" data-answer="i don't go shopping every saturday|i do not go shopping every saturday">
+      <p class="q-text">8. I go shopping every Saturday.</p>
+      <div class="two-col-q"><div><label class="field-label">Negative</label><input type="text" placeholder="เขียนประโยคปฏิเสธ"></div></div>
+    </div>
+    <div class="q" data-type="fill" data-answer="do i go shopping every saturday">
+      <div class="two-col-q"><div><label class="field-label">Question (ข้อ 8)</label><input type="text" placeholder="เขียนประโยคคำถาม"></div></div>
+    </div>
+
+    <div class="quiz-actions">
+      <button class="btn" onclick="gradeSection('exD')">ตรวจคำตอบ</button>
+      <button class="btn secondary" onclick="resetSection('exD')">ทำใหม่</button>
+    </div>
+    <div class="score-box" id="exD-score"></div>
+  </section>
+
+  <!-- EXERCISE E -->
+  <section class="card" id="exE">
+    <div class="section-head"><h2>แบบฝึกหัด E: หาและแก้คำผิดในย่อหน้า</h2><span class="time-tag">⏱ 25 นาที</span></div>
+    <p class="section-sub">อ่านย่อหน้าและเลือกคำที่ถูกต้องจาก dropdown ในแต่ละช่อง</p>
+
+    <div class="passage">
+      <p>Every Saturday morning, the Suksri family
+      <span class="q" data-type="match" data-answer="goes" style="display:inline-block;width:auto;padding:.15rem .3rem;margin:0 .2rem;"><select><option value="">?</option><option value="go">go</option><option value="goes">goes</option><option value="going">going</option></select></span>
+      to the local market together. Mrs Suksri usually
+      <span class="q" data-type="match" data-answer="buys" style="display:inline-block;width:auto;padding:.15rem .3rem;margin:0 .2rem;"><select><option value="">?</option><option value="buy">buy</option><option value="buys">buys</option><option value="buying">buying</option></select></span>
+      fresh fish from the
+      <span class="q" data-type="match" data-answer="fishmonger's" style="display:inline-block;width:auto;padding:.15rem .3rem;margin:0 .2rem;"><select><option value="">?</option><option value="baker's">baker's</option><option value="fishmonger's">fishmonger's</option><option value="florist's">florist's</option></select></span>,
+      because her children
+      <span class="q" data-type="match" data-answer="love" style="display:inline-block;width:auto;padding:.15rem .3rem;margin:0 .2rem;"><select><option value="">?</option><option value="love">love</option><option value="loves">loves</option><option value="loving">loving</option></select></span>
+      fish soup.</p>
+      <p>Mr Suksri
+      <span class="q" data-type="match" data-answer="doesn't" style="display:inline-block;width:auto;padding:.15rem .3rem;margin:0 .2rem;"><select><option value="">?</option><option value="don't">don't</option><option value="doesn't">doesn't</option><option value="isn't">isn't</option></select></span>
+      like carrying heavy bags, so he always
+      <span class="q" data-type="match" data-answer="pushes" style="display:inline-block;width:auto;padding:.15rem .3rem;margin:0 .2rem;"><select><option value="">?</option><option value="push">push</option><option value="pushes">pushes</option><option value="pushing">pushing</option></select></span>
+      the trolley instead. Their daughter, Ploy,
+      <span class="q" data-type="match" data-answer="chooses" style="display:inline-block;width:auto;padding:.15rem .3rem;margin:0 .2rem;"><select><option value="">?</option><option value="choose">choose</option><option value="chooses">chooses</option><option value="choosing">choosing</option></select></span>
+      a
+      <span class="q" data-type="match" data-answer="carton" style="display:inline-block;width:auto;padding:.15rem .3rem;margin:0 .2rem;"><select><option value="">?</option><option value="carton">carton</option><option value="tin">tin</option><option value="loaf">loaf</option></select></span>
+      of orange juice from the drinks section every week.</p>
+      <p>After shopping, the family
+      <span class="q" data-type="match" data-answer="stops" style="display:inline-block;width:auto;padding:.15rem .3rem;margin:0 .2rem;"><select><option value="">?</option><option value="stop">stop</option><option value="stops">stops</option><option value="stopping">stopping</option></select></span>
+      at a small café, where the coffee always
+      <span class="q" data-type="match" data-answer="tastes" style="display:inline-block;width:auto;padding:.15rem .3rem;margin:0 .2rem;"><select><option value="">?</option><option value="taste">taste</option><option value="tastes">tastes</option><option value="tasting">tasting</option></select></span>
+      a little bitter, but nobody complains.</p>
+    </div>
+
+    <div class="quiz-actions">
+      <button class="btn" onclick="gradeSection('exE')">ตรวจคำตอบ</button>
+      <button class="btn secondary" onclick="resetSection('exE')">ทำใหม่</button>
+    </div>
+    <div class="score-box" id="exE-score"></div>
+  </section>
+
+  <!-- EXERCISE F -->
+  <section class="card" id="exF">
+    <div class="section-head"><h2>แบบฝึกหัด F: อ่านจับใจความ (Reading)</h2><span class="time-tag">⏱ 30 นาที</span></div>
+    <p class="section-sub">อ่านเรื่องสั้นแล้วตอบคำถามความเข้าใจ</p>
+
+    <div class="passage">
+      <h3 style="font-size:1.05rem;">A Morning at Talad Sod</h3>
+      <p>Nid lives with her grandmother in a small house near the old market, or <em>talad sod</em> in Thai. Every morning, Nid's grandmother wakes up at five o'clock and walks to the market with an empty basket. She always visits the same stalls. First, she goes to the vegetable stand, where she usually buys morning glory, chillies, and a bag of rice. Next, she stops at the fishmonger's and chooses two fresh fish for the family's lunch. The fish always smells of the sea, and Nid's grandmother says it tastes best when it is cooked the same day.</p>
+      <p>After that, she buys a small pot of chilli paste from an old friend who sells homemade sauces. The friend never charges her the full price, because they have known each other for forty years. On her way home, Nid's grandmother often stops for a hot bowl of noodle soup. It costs only twenty baht, and the spicy smell fills the whole street. By seven o'clock, she is home again, and Nid smells the delicious breakfast from her bed.</p>
+    </div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">1. What time does Nid's grandmother usually wake up?</p>
+      <div class="options"><label><input type="radio" name="f1" value="a"> Four o'clock</label><label><input type="radio" name="f1" value="b"> Five o'clock</label><label><input type="radio" name="f1" value="c"> Six o'clock</label><label><input type="radio" name="f1" value="d"> Seven o'clock</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">2. What does she carry to the market?</p>
+      <div class="options"><label><input type="radio" name="f2" value="a"> A bag</label><label><input type="radio" name="f2" value="b"> A basket</label><label><input type="radio" name="f2" value="c"> A trolley</label><label><input type="radio" name="f2" value="d"> A box</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="c"><p class="q-text">3. What does she buy first?</p>
+      <div class="options"><label><input type="radio" name="f3" value="a"> Fish</label><label><input type="radio" name="f3" value="b"> Chilli paste</label><label><input type="radio" name="f3" value="c"> Vegetables, chillies and rice</label><label><input type="radio" name="f3" value="d"> Noodle soup</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">4. Where does she buy fresh fish?</p>
+      <div class="options"><label><input type="radio" name="f4" value="a"> At the butcher's</label><label><input type="radio" name="f4" value="b"> At the fishmonger's</label><label><input type="radio" name="f4" value="c"> At the baker's</label><label><input type="radio" name="f4" value="d"> At the greengrocer's</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="c"><p class="q-text">5. According to the passage, when does the fish taste best?</p>
+      <div class="options"><label><input type="radio" name="f5" value="a"> When it is frozen</label><label><input type="radio" name="f5" value="b"> When it is cooked the next day</label><label><input type="radio" name="f5" value="c"> When it is cooked the same day</label><label><input type="radio" name="f5" value="d"> When it is fried</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">6. Why doesn't the friend charge the full price for the chilli paste?</p>
+      <div class="options"><label><input type="radio" name="f6" value="a"> Because it is a small pot</label><label><input type="radio" name="f6" value="b"> Because they have known each other for forty years</label><label><input type="radio" name="f6" value="c"> Because it is Sunday</label><label><input type="radio" name="f6" value="d"> Because it is her birthday</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">7. How much does the bowl of noodle soup cost?</p>
+      <div class="options"><label><input type="radio" name="f7" value="a"> Ten baht</label><label><input type="radio" name="f7" value="b"> Twenty baht</label><label><input type="radio" name="f7" value="c"> Forty baht</label><label><input type="radio" name="f7" value="d"> It is free</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="c"><p class="q-text">8. What time is Nid's grandmother usually home?</p>
+      <div class="options"><label><input type="radio" name="f8" value="a"> Five o'clock</label><label><input type="radio" name="f8" value="b"> Six o'clock</label><label><input type="radio" name="f8" value="c"> Seven o'clock</label><label><input type="radio" name="f8" value="d"> Eight o'clock</label></div></div>
+
+    <div class="quiz-actions">
+      <button class="btn" onclick="gradeSection('exF')">ตรวจคำตอบ</button>
+      <button class="btn secondary" onclick="resetSection('exF')">ทำใหม่</button>
+    </div>
+    <div class="score-box" id="exF-score"></div>
+  </section>
+
+  <!-- LISTENING -->
+  <section class="card" id="listening">
+    <div class="section-head"><h2>แบบฝึกหัดการฟัง (Listening)</h2><span class="time-tag">⏱ 45 นาที</span></div>
+    <p class="section-sub">ส่วนนี้ใช้เสียงสังเคราะห์ของเบราว์เซอร์ (Web Speech API) อ่านประโยคให้ฟัง ไม่ต้องอัปโหลดไฟล์เสียงใดๆ — แนะนำให้ใช้หูฟังและเปิดเสียงเบราว์เซอร์ (รองรับดีที่สุดใน Chrome, Edge, Safari) กดปุ่ม <span class="mono">🔊 ฟัง</span> ได้หลายครั้งตามต้องการก่อนตอบ</p>
+
+    <h3>L1 — ฟังแล้วเลือกประโยคที่ตรงกับสิ่งที่ได้ยิน</h3>
+    <p class="section-sub">ทั้งสองตัวเลือกต่างกันเพียงรูปกริยา/โครงสร้างเล็กน้อย ฟังให้ละเอียด</p>
+
+    <div class="q" data-type="mcq" data-answer="b">
+      <p class="q-text">1. <button type="button" class="btn secondary" onclick="speak(this,'My father doesn\'t eat spicy food.')">🔊 ฟัง</button></p>
+      <div class="options">
+        <label><input type="radio" name="l1" value="a"> My father eats spicy food.</label>
+        <label><input type="radio" name="l1" value="b"> My father doesn't eat spicy food.</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="b">
+      <p class="q-text">2. <button type="button" class="btn secondary" onclick="speak(this,'Does she buy vegetables every week?')">🔊 ฟัง</button></p>
+      <div class="options">
+        <label><input type="radio" name="l2" value="a"> She buys vegetables every week.</label>
+        <label><input type="radio" name="l2" value="b"> Does she buy vegetables every week?</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="b">
+      <p class="q-text">3. <button type="button" class="btn secondary" onclick="speak(this,'The shop closes at six o\'clock.')">🔊 ฟัง</button></p>
+      <div class="options">
+        <label><input type="radio" name="l3" value="a"> The shop close at six o'clock.</label>
+        <label><input type="radio" name="l3" value="b"> The shop closes at six o'clock.</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="a">
+      <p class="q-text">4. <button type="button" class="btn secondary" onclick="speak(this,'They never drink cola.')">🔊 ฟัง</button></p>
+      <div class="options">
+        <label><input type="radio" name="l4" value="a"> They never drink cola.</label>
+        <label><input type="radio" name="l4" value="b"> They never drinks cola.</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="a">
+      <p class="q-text">5. <button type="button" class="btn secondary" onclick="speak(this,'How much does this cost?')">🔊 ฟัง</button></p>
+      <div class="options">
+        <label><input type="radio" name="l5" value="a"> How much does this cost?</label>
+        <label><input type="radio" name="l5" value="b"> How much do this cost?</label>
+      </div>
+    </div>
+
+    <h3>L2 — ฟังแล้วเติมคำที่หายไป (Dictation)</h3>
+    <p class="section-sub">ฟังประโยคเต็ม แล้วพิมพ์คำที่หายไปในช่องว่างให้ถูกต้อง</p>
+
+    <div class="q" data-type="fill" data-answer="buys">
+      <p class="q-text">6. <button type="button" class="btn secondary" onclick="speak(this,'My mother buys bread at the baker\'s every Friday.')">🔊 ฟัง</button><br>My mother _____ bread at the baker's every Friday.</p>
+      <input type="text" placeholder="พิมพ์คำที่ได้ยิน">
+    </div>
+    <div class="q" data-type="fill" data-answer="salty">
+      <p class="q-text">7. <button type="button" class="btn secondary" onclick="speak(this,'The soup tastes very salty.')">🔊 ฟัง</button><br>The soup tastes very _____.</p>
+      <input type="text" placeholder="พิมพ์คำที่ได้ยิน">
+    </div>
+    <div class="q" data-type="fill" data-answer="usually">
+      <p class="q-text">8. <button type="button" class="btn secondary" onclick="speak(this,'We usually go to the supermarket on Saturdays.')">🔊 ฟัง</button><br>We _____ go to the supermarket on Saturdays.</p>
+      <input type="text" placeholder="พิมพ์คำที่ได้ยิน">
+    </div>
+    <div class="q" data-type="fill" data-answer="carton">
+      <p class="q-text">9. <button type="button" class="btn secondary" onclick="speak(this,'A carton of milk costs about ninety pence.')">🔊 ฟัง</button><br>A _____ of milk costs about ninety pence.</p>
+      <input type="text" placeholder="พิมพ์คำที่ได้ยิน">
+    </div>
+    <div class="q" data-type="fill" data-answer="doesn't|does not">
+      <p class="q-text">10. <button type="button" class="btn secondary" onclick="speak(this,'He doesn\'t like crunchy biscuits.')">🔊 ฟัง</button><br>He _____ like crunchy biscuits.</p>
+      <input type="text" placeholder="พิมพ์คำที่ได้ยิน">
+    </div>
+
+    <h3>L3 — ฟังบทสนทนาแล้วตอบคำถาม</h3>
+    <p class="section-sub">กดฟังบทสนทนาที่ร้านค้า (ฟังได้มากกว่าหนึ่งครั้ง) แล้วตอบคำถามด้านล่าง</p>
+    <p>
+      <button type="button" class="btn" onclick="speak(this,'Good morning! Can I help you? Yes, please. I\'d like a loaf of bread and a carton of milk. Certainly. Anything else? Do you sell fresh cheese here? I\'m sorry, we don\'t. You can buy that at the dairy counter next door. That\'s fine. How much is the bread? It\'s one pound twenty. Great, thank you.')">🔊 ฟังบทสนทนาทั้งหมด</button>
+    </p>
+    <details>
+      <summary>แสดงบทสนทนา (สำรองไว้กรณีเบราว์เซอร์ไม่รองรับเสียง)</summary>
+      <p><b>Assistant:</b> Good morning! Can I help you?<br>
+      <b>Customer:</b> Yes, please. I'd like a loaf of bread and a carton of milk.<br>
+      <b>Assistant:</b> Certainly. Anything else?<br>
+      <b>Customer:</b> Do you sell fresh cheese here?<br>
+      <b>Assistant:</b> I'm sorry, we don't. You can buy that at the dairy counter next door.<br>
+      <b>Customer:</b> That's fine. How much is the bread?<br>
+      <b>Assistant:</b> It's one pound twenty.<br>
+      <b>Customer:</b> Great, thank you.</p>
+    </details>
+
+    <div class="q" data-type="mcq" data-answer="b">
+      <p class="q-text">11. What does the customer want to buy first?</p>
+      <div class="options">
+        <label><input type="radio" name="l11" value="a"> Cheese and milk</label>
+        <label><input type="radio" name="l11" value="b"> Bread and milk</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="b">
+      <p class="q-text">12. Does the shop sell fresh cheese?</p>
+      <div class="options">
+        <label><input type="radio" name="l12" value="a"> Yes, it does.</label>
+        <label><input type="radio" name="l12" value="b"> No, it doesn't.</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="a">
+      <p class="q-text">13. Where can the customer buy cheese?</p>
+      <div class="options">
+        <label><input type="radio" name="l13" value="a"> At the dairy counter next door</label>
+        <label><input type="radio" name="l13" value="b"> At the baker's</label>
+      </div>
+    </div>
+    <div class="q" data-type="mcq" data-answer="a">
+      <p class="q-text">14. How much does the bread cost?</p>
+      <div class="options">
+        <label><input type="radio" name="l14" value="a"> £1.20</label>
+        <label><input type="radio" name="l14" value="b"> £2.10</label>
+      </div>
+    </div>
+
+    <div class="quiz-actions">
+      <button class="btn" onclick="gradeSection('listening')">ตรวจคำตอบ</button>
+      <button class="btn secondary" onclick="resetSection('listening')">ทำใหม่</button>
+    </div>
+    <div class="score-box" id="listening-score"></div>
+  </section>
+
+  <!-- EXERCISE G -->
+  <section class="card" id="exG">
+    <div class="section-head"><h2>แบบฝึกหัด G: เขียนย่อหน้าของตนเอง</h2><span class="time-tag">⏱ 40 นาที</span></div>
+    <p class="section-sub">เขียนย่อหน้าภาษาอังกฤษอย่างน้อย <b>8 ประโยค</b> เล่าเกี่ยวกับนิสัยการกินอาหารหรือการซื้อของประจำวัน/ประจำสัปดาห์ของคุณหรือครอบครัว โดยใช้ <b>Present Simple Tense</b> และคำศัพท์จาก Module 1 อย่างน้อย 5 คำ (เช่น ชื่ออาหาร ภาชนะบรรจุ ร้านค้า รสชาติ)</p>
+
+    <textarea id="exG-text" placeholder="เริ่มเขียนที่นี่... เช่น 'My family usually goes to the supermarket on Sundays...'"></textarea>
+
+    <p style="margin-top:1rem;font-weight:600;">ประเมินตนเองก่อนส่ง:</p>
+    <div class="checklist">
+      <label><input type="checkbox" class="exG-check"> ทุกประโยคใช้ Present Simple Tense ถูกต้อง (เติม s/es กับประธานเอกพจน์)</label>
+      <label><input type="checkbox" class="exG-check"> มีคำวิเศษณ์บอกความถี่ (always/usually/often/sometimes/never ฯลฯ) อย่างน้อย 2 คำ</label>
+      <label><input type="checkbox" class="exG-check"> ใช้คำศัพท์จาก Module 1 (อาหาร ภาชนะ ร้านค้า รสชาติ ฯลฯ) อย่างน้อย 5 คำ</label>
+      <label><input type="checkbox" class="exG-check"> เขียนอย่างน้อย 8 ประโยค</label>
+    </div>
+
+    <div class="quiz-actions">
+      <button class="btn" onclick="checkWriting()">ประเมินตนเอง</button>
+      <button class="btn secondary" onclick="resetWriting()">ล้างค่า</button>
+    </div>
+    <div class="score-box" id="exG-score"></div>
+  </section>
+
+  <!-- POSTTEST -->
+  <section class="card" id="posttest">
+    <div class="section-head"><h2>แบบทดสอบหลังเรียน</h2><span class="time-tag">⏱ 15 นาที</span></div>
+    <p class="section-sub">ทำแบบทดสอบนี้อีกครั้งหลังเรียนจบ เพื่อเปรียบเทียบพัฒนาการของคุณกับแบบทดสอบก่อนเรียน</p>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">1. Every Saturday, my family _____ to the department store to buy new clothes.</p>
+      <div class="options"><label><input type="radio" name="post1" value="a"> go</label><label><input type="radio" name="post1" value="b"> goes</label><label><input type="radio" name="post1" value="c"> going</label><label><input type="radio" name="post1" value="d"> is going</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">2. My little sister never _____ crisps because she says they are too salty.</p>
+      <div class="options"><label><input type="radio" name="post2" value="a"> eat</label><label><input type="radio" name="post2" value="b"> eats</label><label><input type="radio" name="post2" value="c"> eating</label><label><input type="radio" name="post2" value="d"> ate</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">3. _____ your father usually cook dinner on weekdays?</p>
+      <div class="options"><label><input type="radio" name="post3" value="a"> Do</label><label><input type="radio" name="post3" value="b"> Does</label><label><input type="radio" name="post3" value="c"> Is</label><label><input type="radio" name="post3" value="d"> Are</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="a"><p class="q-text">4. I _____ lemonade whenever the weather is hot.</p>
+      <div class="options"><label><input type="radio" name="post4" value="a"> drink</label><label><input type="radio" name="post4" value="b"> drinks</label><label><input type="radio" name="post4" value="c"> drinking</label><label><input type="radio" name="post4" value="d"> drank</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="c"><p class="q-text">5. This curry tastes very _____ because the cook used a lot of chilli.</p>
+      <div class="options"><label><input type="radio" name="post5" value="a"> sweet</label><label><input type="radio" name="post5" value="b"> creamy</label><label><input type="radio" name="post5" value="c"> spicy</label><label><input type="radio" name="post5" value="d"> bitter</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="a"><p class="q-text">6. You can buy fresh bread and cakes at the _____.</p>
+      <div class="options"><label><input type="radio" name="post6" value="a"> baker's</label><label><input type="radio" name="post6" value="b"> butcher's</label><label><input type="radio" name="post6" value="c"> chemist's</label><label><input type="radio" name="post6" value="d"> florist's</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="a"><p class="q-text">7. A _____ of jam usually costs about two pounds.</p>
+      <div class="options"><label><input type="radio" name="post7" value="a"> pot</label><label><input type="radio" name="post7" value="b"> tin</label><label><input type="radio" name="post7" value="c"> loaf</label><label><input type="radio" name="post7" value="d"> slice</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="b"><p class="q-text">8. My uncle _____ like shopping; he always sends my aunt instead.</p>
+      <div class="options"><label><input type="radio" name="post8" value="a"> don't</label><label><input type="radio" name="post8" value="b"> doesn't</label><label><input type="radio" name="post8" value="c"> isn't</label><label><input type="radio" name="post8" value="d"> not</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="a"><p class="q-text">9. We usually _____ the vegetables before we add them to the pot.</p>
+      <div class="options"><label><input type="radio" name="post9" value="a"> chop</label><label><input type="radio" name="post9" value="b"> chops</label><label><input type="radio" name="post9" value="c"> chopping</label><label><input type="radio" name="post9" value="d"> chopped</label></div></div>
+
+    <div class="q" data-type="mcq" data-answer="a"><p class="q-text">10. How much _____ these shoes cost?</p>
+      <div class="options"><label><input type="radio" name="post10" value="a"> do</label><label><input type="radio" name="post10" value="b"> does</label><label><input type="radio" name="post10" value="c"> is</label><label><input type="radio" name="post10" value="d"> are</label></div></div>
+
+    <div class="quiz-actions">
+      <button class="btn" onclick="gradeSection('posttest')">ตรวจคำตอบ</button>
+      <button class="btn secondary" onclick="resetSection('posttest')">ทำใหม่</button>
+    </div>
+    <div class="score-box" id="posttest-score"></div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="card" id="summary">
+    <div class="section-head"><h2>สรุปผลการเรียนรู้</h2><span class="time-tag">⏱ 15 นาที</span></div>
+    <p class="section-sub">เมื่อทำแบบทดสอบก่อนเรียนและหลังเรียนครบแล้ว ผลเปรียบเทียบจะแสดงที่นี่โดยอัตโนมัติ</p>
+    <div id="summary-box" class="example-box">ยังทำแบบทดสอบไม่ครบทั้งสองชุด — ทำ Pre-test และ Post-test ให้ครบเพื่อดูผลเปรียบเทียบ</div>
+    <div class="quiz-actions">
+      <button class="btn secondary" onclick="window.print()">🖨️ พิมพ์ใบสรุปผลการเรียน</button>
+    </div>
+  </section>
+
+</main>
+
+<aside class="receipt-wrap">
+  <div class="receipt">
+    <h3>ใบเสร็จการเรียนรู้</h3>
+    <div class="sub">LEARNING RECEIPT · MODULE 1</div>
+    <div class="receipt-list" id="receipt-list"></div>
+    <div class="receipt-total-row"><span>รวมคะแนน</span><span id="receipt-total">—</span></div>
+    <div class="receipt-percent" id="receipt-percent"></div>
+    <div class="receipt-note">คำนวณจากทุกส่วนที่ทำแล้ว</div>
+  </div>
+</aside>
+
+</div>
+</div>
+
+<footer>
+  <p>บทเรียนออนไลน์ Present Simple Tense · ดัดแปลงเนื้อหาจากคำศัพท์ Module 1 (Food &amp; Shopping) เพื่อการศึกษาด้วยตนเอง</p>
+</footer>
+
+<script>
+const SECTION_META = {
+  pretest:  {label:'1. Pre-test',                         max:10},
+  exA:      {label:'4. Exercise A: Multiple choice',      max:15},
+  exB:      {label:'5. Exercise B: Fill in the blank',    max:10},
+  exC:      {label:'6. Exercise C: Matching',              max:14},
+  exD:      {label:'7. Exercise D: Transformation',        max:16},
+  exE:      {label:'8. Exercise E: Error correction',      max:10},
+  exF:       {label:'9. Exercise F: Reading',               max:8},
+  listening: {label:'10. Listening',                        max:14},
+  exG:       {label:'11. Exercise G: Writing (self-check)',  max:4},
+  posttest:  {label:'12. Post-test',                         max:10}
+};
+
+const receipt = {};
+
+function speak(btn, text){
+  if (!('speechSynthesis' in window)) {
+    alert('เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง กรุณาใช้เมนู "แสดงบทสนทนา" หรือเปลี่ยนไปใช้ Chrome, Edge หรือ Safari แทน');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  utter.rate = 0.92;
+  if (btn) {
+    const original = btn.textContent;
+    btn.disabled = true;
+    utter.onend = () => { btn.disabled = false; btn.textContent = original; };
+    utter.onerror = () => { btn.disabled = false; btn.textContent = original; };
+    btn.textContent = '🔊 กำลังเล่น...';
+  }
+  window.speechSynthesis.speak(utter);
+}
+
+function normText(s){
+  return (s || '').toString().toLowerCase().trim()
+    .replace(/[.,!?'";:]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
+function tierComment(pct){
+  if (pct >= 80) return 'ยอดเยี่ยมมาก! 🎉';
+  if (pct >= 60) return 'ดีมาก ใกล้แล้ว 💪';
+  return 'ควรทบทวนเนื้อหาอีกครั้งนะ 📖';
+}
+
+function gradeSection(id){
+  const box = document.getElementById(id);
+  if (!box) return;
+  const qs = box.querySelectorAll('.q');
+  let correct = 0;
+
+  qs.forEach(q => {
+    const type = q.dataset.type;
+    let isCorrect = false;
+
+    if (type === 'mcq') {
+      const checked = q.querySelector('input[type="radio"]:checked');
+      q.querySelectorAll('.options label').forEach(l => l.classList.remove('opt-correct', 'opt-wrong'));
+      if (checked && checked.value === q.dataset.answer) {
+        isCorrect = true;
+        checked.closest('label').classList.add('opt-correct');
+      } else {
+        if (checked) checked.closest('label').classList.add('opt-wrong');
+        const correctInput = q.querySelector('input[value="' + q.dataset.answer + '"]');
+        if (correctInput) correctInput.closest('label').classList.add('opt-correct');
+      }
+    } else if (type === 'fill') {
+      const inp = q.querySelector('input[type="text"]');
+      const accepted = q.dataset.answer.split('|').map(normText);
+      isCorrect = accepted.includes(normText(inp.value));
+      inp.classList.remove('field-correct', 'field-wrong');
+      inp.classList.add(isCorrect ? 'field-correct' : 'field-wrong');
+    } else if (type === 'match') {
+      const sel = q.querySelector('select');
+      isCorrect = sel.value === q.dataset.answer;
+      sel.classList.remove('field-correct', 'field-wrong');
+      sel.classList.add(isCorrect ? 'field-correct' : 'field-wrong');
+    }
+
+    q.classList.remove('q-correct', 'q-wrong');
+    q.classList.add(isCorrect ? 'q-correct' : 'q-wrong');
+    if (isCorrect) correct++;
+  });
+
+  const total = qs.length;
+  const pct = total ? Math.round((correct / total) * 100) : 0;
+  const scoreBox = document.getElementById(id + '-score');
+  if (scoreBox) {
+    scoreBox.classList.add('show');
+    scoreBox.textContent = 'คะแนน: ' + correct + '/' + total + ' (' + pct + '%) — ' + tierComment(pct);
+  }
+
+  receipt[id] = { correct: correct, total: total };
+  renderReceipt();
+  updateSummary();
+}
+
+function resetSection(id){
+  const box = document.getElementById(id);
+  if (!box) return;
+  box.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  box.querySelectorAll('input[type="text"]').forEach(t => { t.value = ''; t.classList.remove('field-correct', 'field-wrong'); });
+  box.querySelectorAll('select').forEach(s => { s.value = ''; s.classList.remove('field-correct', 'field-wrong'); });
+  box.querySelectorAll('.q').forEach(q => q.classList.remove('q-correct', 'q-wrong'));
+  box.querySelectorAll('.options label').forEach(l => l.classList.remove('opt-correct', 'opt-wrong'));
+  const scoreBox = document.getElementById(id + '-score');
+  if (scoreBox) scoreBox.classList.remove('show');
+  delete receipt[id];
+  renderReceipt();
+  updateSummary();
+}
+
+function checkWriting(){
+  const boxes = document.querySelectorAll('.exG-check');
+  let checkedCount = 0;
+  boxes.forEach(b => { if (b.checked) checkedCount++; });
+  const total = boxes.length;
+  const pct = Math.round((checkedCount / total) * 100);
+  const scoreBox = document.getElementById('exG-score');
+  scoreBox.classList.add('show');
+  scoreBox.textContent = 'ประเมินตนเอง: ' + checkedCount + '/' + total + ' ข้อ (' + pct + '%) — ' + tierComment(pct);
+  receipt['exG'] = { correct: checkedCount, total: total };
+  renderReceipt();
+  updateSummary();
+}
+
+function resetWriting(){
+  document.getElementById('exG-text').value = '';
+  document.querySelectorAll('.exG-check').forEach(b => b.checked = false);
+  document.getElementById('exG-score').classList.remove('show');
+  delete receipt['exG'];
+  renderReceipt();
+  updateSummary();
+}
+
+function renderReceipt(){
+  const list = document.getElementById('receipt-list');
+  let html = '';
+  let sumCorrect = 0, sumTotal = 0;
+
+  Object.keys(SECTION_META).forEach(key => {
+    const meta = SECTION_META[key];
+    const r = receipt[key];
+    if (r) {
+      sumCorrect += r.correct;
+      sumTotal += r.total;
+      html += '<div class="receipt-row"><span>' + meta.label + '</span><span>' + r.correct + '/' + r.total + '</span></div>';
+    } else {
+      html += '<div class="receipt-row receipt-pending"><span>' + meta.label + '</span><span>—</span></div>';
+    }
+  });
+  list.innerHTML = html;
+
+  document.getElementById('receipt-total').textContent = sumTotal ? (sumCorrect + ' / ' + sumTotal) : '—';
+  document.getElementById('receipt-percent').textContent = sumTotal ? Math.round((sumCorrect / sumTotal) * 100) + '%' : '';
+
+  const doneCount = Object.keys(receipt).length;
+  const totalCount = Object.keys(SECTION_META).length;
+  document.getElementById('progress-fill').style.width = Math.round((doneCount / totalCount) * 100) + '%';
+  document.getElementById('progress-label').textContent = 'เรียนไปแล้ว ' + doneCount + '/' + totalCount + ' ส่วน';
+}
+
+function updateSummary(){
+  const box = document.getElementById('summary-box');
+  if (receipt.pretest && receipt.posttest) {
+    const prePct = Math.round((receipt.pretest.correct / receipt.pretest.total) * 100);
+    const postPct = Math.round((receipt.posttest.correct / receipt.posttest.total) * 100);
+    const delta = postPct - prePct;
+    let msg = 'Pre-test: ' + prePct + '% → Post-test: ' + postPct + '%. ';
+    if (delta > 0) msg += 'พัฒนาการเพิ่มขึ้น ' + delta + ' เปอร์เซ็นต์ — เยี่ยมมาก! 🎉';
+    else if (delta === 0) msg += 'คะแนนเท่าเดิม ลองทบทวนบทเรียนอีกครั้งเพื่อพัฒนาต่อ 📖';
+    else msg += 'คะแนนลดลง ' + Math.abs(delta) + ' เปอร์เซ็นต์ — ลองทบทวนเนื้อหาและทำแบบฝึกหัดซ้ำอีกครั้ง 📖';
+    box.textContent = msg;
+  } else {
+    box.textContent = 'ยังทำแบบทดสอบไม่ครบทั้งสองชุด — ทำ Pre-test และ Post-test ให้ครบเพื่อดูผลเปรียบเทียบ';
+  }
+}
+
+renderReceipt();
+</script>
+
+</body>
+</html>
